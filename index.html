@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>论文红娘 - 为您的文章找到理想期刊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red-deep: #b71c1c;
+      --red-main: #c62828;
+      --red-light: #e53935;
+      --red-pale: #ffcdd2;
+      --gold: #ffd54f;
+      --gold-dark: #ff8f00;
+      --white: #fffef9;
+      --shadow: rgba(0,0,0,0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Serif SC', serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #8b0000 0%, #b71c1c 25%, #c62828 50%, #d32f2f 75%, #e53935 100%);
+      background-attachment: fixed;
+      color: #2d1f1f;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 喜庆装饰背景 */
+    .bg-decoration {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-decoration::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(255,213,79,0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255,235,59,0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 60%);
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      opacity: 0.6;
+      border-radius: 2px;
+      animation: float 8s ease-in-out infinite;
+    }
+    .confetti:nth-child(1) { left: 5%; top: 10%; animation-delay: 0s; background: #fff; }
+    .confetti:nth-child(2) { left: 15%; top: 30%; animation-delay: 1s; background: var(--gold); }
+    .confetti:nth-child(3) { left: 85%; top: 15%; animation-delay: 2s; background: #fff; }
+    .confetti:nth-child(4) { left: 75%; top: 40%; animation-delay: 0.5s; background: var(--gold-dark); }
+    .confetti:nth-child(5) { left: 50%; top: 5%; animation-delay: 3s; background: var(--red-pale); }
+    .confetti:nth-child(6) { left: 25%; top: 70%; animation-delay: 1.5s; background: var(--gold); }
+    .confetti:nth-child(7) { left: 90%; top: 60%; animation-delay: 2.5s; background: #fff; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      50% { transform: translateY(-20px) rotate(180deg); opacity: 0.9; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* 头部 */
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px var(--shadow));
+    }
+    h1 {
+      font-family: 'ZCOOL KuaiLe', 'Noto Serif SC', serif;
+      font-size: 2.8rem;
+      color: var(--white);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,213,79,0.3);
+      letter-spacing: 0.2em;
+    }
+    .subtitle {
+      margin-top: 0.5rem;
+      color: var(--red-pale);
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    /* 卡片 */
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px var(--shadow), 0 0 0 1px rgba(255,255,255,0.1);
+      margin-bottom: 2rem;
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--red-main);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--red-pale);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #5d4037;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid #ffcdd2;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--red-light);
+      box-shadow: 0 0 0 3px rgba(198,40,40,0.2);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btn-wrap {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .btn-submit {
+      font-family: 'ZCOOL KuaiLe', 'Noto Serif SC', serif;
+      font-size: 1.25rem;
+      padding: 0.9rem 2.5rem;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #5d4037;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255,143,0,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,143,0,0.5);
+    }
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* 结果区 */
+    #results {
+      display: none;
+    }
+    #results.visible {
+      display: block;
+    }
+    .result-intro {
+      text-align: center;
+      color: var(--white);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .result-intro .celebration-emoji {
+      font-size: 2rem;
+      display: inline-block;
+      margin: 0 0.25rem;
+      animation: bounce 0.6s ease infinite alternate;
+    }
+    @keyframes bounce {
+      to { transform: translateY(-6px); }
+    }
+    .journal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .journal-item {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 12px var(--shadow);
+      border-left: 4px solid var(--gold-dark);
+    }
+    .journal-name {
+      font-weight: 700;
+      color: var(--red-main);
+      font-size: 1.05rem;
+    }
+    .journal-if {
+      background: linear-gradient(135deg, var(--red-light), var(--red-main));
+      color: white;
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .journal-oa {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .journal-oa.yes {
+      color: #2e7d32;
+    }
+    .journal-oa.no {
+      color: #666;
+    }
+
+    /* 底部氛围图 */
+    .mood-section {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .mood-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      max-width: 200px;
+      box-shadow: 0 4px 16px var(--shadow);
+    }
+    .mood-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .mood-card p {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #5d4037;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; letter-spacing: 0.1em; }
+      .journal-item {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decoration">
+    <span class="confetti"></span>
+    <span class="confetti"></span>
+    <span class="confetti"></span>
+    <span class="confetti"></span>
+    <span class="confetti"></span>
+    <span class="confetti"></span>
+    <span class="confetti"></span>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="logo-wrap">
+        <img class="logo-img" src="https://img.icons8.com/color/96/wedding-gift.png" alt="红娘">
+        <h1>论文红娘</h1>
+      </div>
+      <p class="subtitle">为您的文章牵线理想期刊，提前感受接收的喜悦</p>
+    </header>
+
+    <div class="card">
+      <h2>📝 填写您的文章信息</h2>
+      <form id="form">
+        <label for="content">关键词、标题或摘要</label>
+        <textarea id="content" name="content" placeholder="在此粘贴或输入论文的关键词、标题、摘要（可任意组合，一行或多行均可）..."></textarea>
+
+        <div class="btn-wrap">
+          <button type="submit" class="btn-submit">🎯 为我推荐期刊</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="results" class="card">
+      <p class="result-intro">
+        <span class="celebration-emoji">🎉</span> 根据您的内容，以下期刊与您很般配哦～
+        <span class="celebration-emoji">📄</span> 祝早日接收！
+        <span class="celebration-emoji">🎊</span>
+      </p>
+      <div class="journal-list" id="journalList"></div>
+    </div>
+
+    <div class="mood-section">
+      <div class="mood-card">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400&h=300&fit=crop" alt="庆祝" />
+        <p>接收在望</p>
+      </div>
+      <div class="mood-card">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop" alt="研究" />
+        <p>潜心研究</p>
+      </div>
+      <div class="mood-card">
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400&h=300&fit=crop" alt="成功" />
+        <p>论文见刊</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 模拟期刊数据库（实际可替换为后端 API）
+    const journalDatabase = [
+      { name: 'Nature Communications', if: 14.919, oa: true },
+      { name: 'Scientific Reports', if: 4.379, oa: true },
+      { name: 'PLOS ONE', if: 3.7, oa: true },
+      { name: 'IEEE Access', if: 3.9, oa: true },
+      { name: 'Applied Sciences', if: 2.7, oa: true },
+      { name: 'Sensors', if: 3.9, oa: true },
+      { name: 'Journal of Machine Learning Research', if: 6.0, oa: true },
+      { name: 'Pattern Recognition', if: 8.0, oa: false },
+      { name: 'Neural Networks', if: 7.8, oa: false },
+      { name: 'Expert Systems with Applications', if: 8.5, oa: false },
+    ];
+
+    function getRecommendations() {
+      // 根据关键词简单匹配或随机抽取几条作为推荐（演示用）
+      const shuffled = [...journalDatabase].sort(() => Math.random() - 0.5);
+      return shuffled.slice(0, 5);
+    }
+
+    const form = document.getElementById('form');
+    const resultsEl = document.getElementById('results');
+    const journalListEl = document.getElementById('journalList');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const content = document.getElementById('content').value.trim();
+
+      if (!content) {
+        alert('请先输入关键词、标题或摘要～');
+        return;
+      }
+
+      const list = getRecommendations();
+      journalListEl.innerHTML = list.map(j => `
+        <div class="journal-item">
+          <span class="journal-name">${j.name}</span>
+          <span class="journal-if">IF ${j.if}</span>
+          <span class="journal-oa ${j.oa ? 'yes' : 'no'}">${j.oa ? '✓ OA' : '非OA'}</span>
+        </div>
+      `).join('');
+
+      resultsEl.classList.add('visible');
+      resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
